@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lasya Krishna | Developer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* WHAT THIS DOES: Defines the website's colours and basic settings */
+    :root {
+      --ivory: #faf9f3;
+      --sage: #82947b;
+      --dark: #26372c;
+      --light-sage: #e9eee3;
+      --muted: #687365;
+      --border: #dfe4d8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ivory);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* WHAT THIS DOES: Creates the navigation bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 243, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: bold;
+      color: var(--sage);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .nav-button {
+      border: 1px solid var(--sage);
+      border-radius: 30px;
+      padding: 9px 20px;
+      transition: 0.3s;
+    }
+
+    .nav-button:hover {
+      background: var(--sage);
+      color: white;
+    }
+
+    /* WHAT THIS DOES: Styles the main introduction */
+    .hero {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+      padding: 75px 0;
+    }
+
+    .hello {
+      display: inline-block;
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 22px;
+      color: var(--muted);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    h1 {
+      font-size: clamp(43px, 6vw, 70px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--sage);
+      color: white;
+      padding: 12px 23px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 1px solid var(--sage);
+    }
+
+    .btn-outline:hover {
+      background: var(--light-sage);
+      color: var(--dark);
+    }
+
+    /* WHAT THIS DOES: Creates a decorative hero illustration */
+    .hero-art {
+  min-height: 380px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle,
+    #e4ebdc 0%,
+    #edf0e6 55%,
+    transparent 75%
+  );
+  overflow: hidden;
+}
+
+.floating-card {
+  width: 270px;
+  background: rgba(255, 255, 250, 0.9);
+  border: 1px solid #d6dfd0;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(60, 80, 60, 0.12);
+  z-index: 2;
+  animation: float 5s ease-in-out infinite;
+}
+
+.card-top {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4e9df;
+}
+
+.card-top span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aaa91;
+}
+
+.code-content {
+  padding-top: 20px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 2;
+  color: #354638;
+}
+
+.code-content span {
+  color: #82947b;
+}
+
+.indent {
+  padding-left: 18px;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #aab99f;
+  border-radius: 50%;
+  width: 320px;
+  height: 150px;
+}
+
+.orbit-one {
+  transform: rotate(-35deg);
+}
+
+.orbit-two {
+  transform: rotate(35deg);
+  opacity: 0.5;
+}
+
+.small-star {
+  position: absolute;
+  top: 45px;
+  right: 55px;
+  color: #82947b;
+  font-size: 35px;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+} 
+
+    /* WHAT THIS DOES: Gives every section consistent spacing */
+    section {
+      padding: 75px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font-size: 35px;
+      white-space: nowrap;
+    }
+
+    .section-heading::after {
+      content: "";
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    /* WHAT THIS DOES: Displays project cards in a grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      background: #fffef9;
+      border-radius: 20px;
+      padding: 26px;
+      transition: 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 14px 35px rgba(55, 75, 54, 0.09);
+      border-color: var(--sage);
+    }
+
+    .project-icon {
+      height: 110px;
+      background: var(--light-sage);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 48px;
+      margin-bottom: 23px;
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--muted);
+      min-height: 65px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 17px 0;
+    }
+
+    .tags span {
+      background: var(--light-sage);
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .project-link {
+      color: var(--sage);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* WHAT THIS DOES: Styles the about section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .about-note {
+      background: var(--light-sage);
+      padding: 40px;
+      border-radius: 25px;
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      text-align: center;
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    /* WHAT THIS DOES: Displays technical skills */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .skill {
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 12px 20px;
+      background: #fffef9;
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      background: var(--light-sage);
+      transform: translateY(-3px);
+    }
+
+    /* WHAT THIS DOES: Styles the open-source contribution */
+    .contribution {
+      background: var(--light-sage);
+      border-radius: 22px;
+      padding: 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .contribution p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* WHAT THIS DOES: Creates the contact section */
+    .contact {
+      text-align: center;
+      background: #eef1e8;
+      border-radius: 30px;
+      padding: 65px 25px;
+    }
+
+    .contact h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* WHAT THIS DOES: Adds reveal animations when sections enter view */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* WHAT THIS DOES: Makes the website mobile friendly */
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 0;
+      }
+
+      .hero-art {
+        min-height: 230px;
+        font-size: 95px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 23px;
+      }
+
+      .nav-links {
+        gap: 9px;
+        font-size: 11px;
+      }
+
+      .section-heading h2 {
+        font-size: 28px;
+      }
+
+      .contribution {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- WHAT THIS DOES: Navigation links to different sections -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">Lasya Krishna ✦</a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-button">Let's talk →</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- WHAT THIS DOES: Hero introduction -->
+    <section class="hero container" id="home">
+      <div class="reveal">
+        <span class="hello">● HELLO, I'M A DEVELOPER</span>
+
+        <h1>
+          Building <span>thoughtful</span>
+          things for the web.
+        </h1>
+
+        <p>
+          I'm a B.Tech student exploring Python, web technologies,
+          and the ideas behind intelligent systems. I love learning,
+          experimenting and building meaningful projects.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn">Explore my work ↓</a>
+          <a href="#contact" class="btn btn-outline">Get in touch →</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+  <div class="orbit orbit-one"></div>
+  <div class="orbit orbit-two"></div>
+
+  <div class="floating-card">
+    <div class="card-top">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="code-content">
+      <p>const <span>developer</span> = {</p>
+      <p class="indent">curiosity: true,</p>
+      <p class="indent">creativity: true,</p>
+      <p class="indent">learning: "always"</p>
+      <p>};</p>
+    </div>
+  </div>
+
+  <div class="small-star">✳</div>
+</div>
+       
+    </section>
+
+    <!-- WHAT THIS DOES: Shows featured projects -->
+    <section class="container" id="projects">
+      <div class="section-heading reveal">
+        <h2>Selected work</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project-card reveal">
+          <div class="project-icon">🧠</div>
+          <h3>LLM Playground</h3>
+          <p>
+            An interactive space to experiment with language models
+            and explore how AI applications work.
+          </p>
+          <div class="tags">
+            <span>Python</span>
+            <span>HTML</span>
+            <span>JavaScript</span>
+          </div>
+          <a href="https://github.com/lasyakrishna/llm_playground"
+   target="_blank"
+   class="project-link">
+   View project ↗
+</a>
+          >
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">⚙️</div>
+          <h3>LLM Pipeline Explorer</h3>
+          <p>
+            An interactive project exploring tokenization,
+            embeddings and the stages of an LLM pipeline.
+          </p>
+          <div class="tags">
+            <span>JavaScript</span>
+            <span>HTML</span>
+            <span>Plotly</span>
+          </div>
+          <a href="https://github.com/lasyakrishna/llm-pipeline-explorer" target="_blank" class="project-link">View project ↗</a>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-icon">🔎</div>
+          <h3>Digital Detective</h3>
+          <p>
+            A project focused on exploring information,
+            analyzing clues and solving digital challenges.
+          </p>
+          <div class="tags">
+            <span>Python</span>
+            <span>Web</span>
+            <span>Data</span>
+          </div>
+          <a href="https://github.com/lasyakrishna/digital-detective-8534" target="_blank" class="project-link">View project ↗</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WHAT THIS DOES: Introduces you -->
+    <section class="container" id="about">
+      <div class="section-heading reveal">
+        <h2>A little about me</h2>
+      </div>
+
+      <div class="about-content">
+        <div class="reveal">
+          <p>
+            I'm a B.Tech student who enjoys coding, problem solving
+            and building projects that turn ideas into reality.
+          </p>
+          <p>
+            I'm curious about artificial intelligence, software
+            development and open-source communities.
+          </p>
+          <p>
+            Currently learning, experimenting and improving
+            one project at a time.
+          </p>
+        </div>
+
+        <div class="about-note reveal">
+          Always curious,<br>
+          always creating. ♡
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT THIS DOES: Lists your technical skills -->
+    <section class="container" id="skills">
+      <div class="section-heading reveal">
+        <h2>My skills</h2>
+      </div>
+
+      <div class="skills-list reveal">
+        <span class="skill">🐍 Python</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">VS Code</span>
+      </div>
+    </section>
+
+    <!-- WHAT THIS DOES: Highlights open-source work -->
+    <section class="container" id="contributions">
+      <div class="section-heading reveal">
+        <h2>Open source</h2>
+      </div>
+
+      <div class="contribution reveal">
+        <div>
+          <h3>Real Python Materials</h3>
+          <p>
+            Exploring open-source collaboration through GitHub,
+            branches and pull requests.
+          </p>
+        </div>
+        <a href="https://github.com/nst-org/realpython-materials"
+           target="_blank" rel="noopener noreferrer"
+           class="btn">View repository ↗</a>
+      </div>
+    </section>
+
+    <!-- WHAT THIS DOES: Provides contact information -->
+    <section class="container" id="contact">
+      <div class="contact reveal">
+        <h2>Let's connect!</h2>
+        <p>
+          Have an interesting idea or want to collaborate?
+          I'd love to hear from you.
+        </p>
+        <div class="buttons" style="justify-content:center;">
+          <a href="mailto:lasyakrishna090909@gmail.com" class="btn">
+            Email me →
+          </a>
+          <a href="https://github.com/lasyakrishna"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-outline">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Made with curiosity and a little bit of code 🌿
+      <p>© 2026 Lasya Krishna. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- WHAT THIS DOES: Animates sections as they appear on screen -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>
